@@ -37,6 +37,8 @@ const Header = () => {
           <li><Link to="/services" onClick={() => setIsMenuOpen(false)}>Layanan</Link></li>
           <li><Link to="/profile" onClick={() => setIsMenuOpen(false)}>Profil</Link></li>
           <li><Link to="/articles" onClick={() => setIsMenuOpen(false)}>Artikel</Link></li>
+          <li><Link to="/events" onClick={() => setIsMenuOpen(false)}>Event</Link></li>
+          <li><Link to="/careers" onClick={() => setIsMenuOpen(false)}>Karir</Link></li>
           <li><Link to="/contact" onClick={() => setIsMenuOpen(false)}>Kontak</Link></li>
         </ul>
         

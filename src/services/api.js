@@ -204,7 +204,37 @@ class ApiService {
   // Vision Mission Goal API
   async getVisionMissionGoal() {
     return this.fetch('/vision-mission-goal');
-  }  // Articles API
+  }  // Careers
+  async getCareers(params = '') {
+    return this.fetch(`/careers${params ? '?' + params : ''}`);
+  }
+
+  async getCareerBySlug(slug) {
+    return this.fetch(`/careers/${slug}`);
+  }
+
+  // Events API
+  async getEvents(params = '') {
+    return this.fetch(`/events${params ? '?' + params : ''}`);
+  }
+
+  async getFeaturedEvents() {
+    return this.fetch('/events/featured');
+  }
+
+  async getUpcomingEvents() {
+    return this.fetch('/events/upcoming');
+  }
+
+  async getEventBySlug(slug) {
+    return this.fetch(`/events/${slug}`);
+  }
+
+  async getEventCategories() {
+    return this.fetch('/events/categories');
+  }
+
+  // Articles API
   async getArticles() {
     return this.fetch('/articles');
   }

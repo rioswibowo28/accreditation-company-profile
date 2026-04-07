@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
+import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaExclamationTriangle, FaYoutube, FaTwitter, FaFacebook, FaInstagram, FaTiktok } from 'react-icons/fa';
 import ApiService from '../services/api';
 
 const Contact = () => {
@@ -169,6 +169,49 @@ const Contact = () => {
                 </div>
               </div>
             </div>
+
+            {(() => {
+              let social = null;
+              if (companyInfo?.social_media) {
+                try {
+                  social = typeof companyInfo.social_media === 'string' ? JSON.parse(companyInfo.social_media) : companyInfo.social_media;
+                } catch (e) { console.error(e); }
+              }
+              return (social && (social.youtube || social.twitter || social.facebook || social.instagram || social.tiktok)) ? (
+                <div className="contact-item" style={{ marginTop: '20px' }}>
+                  <div className="contact-details" style={{ width: '100%' }}>
+                    <h4>Sosial Media</h4>
+                    <div className="social-links" style={{ display: 'flex', gap: '15px', marginTop: '10px' }}>
+                      {social.youtube && (
+                        <a href={social.youtube} target="_blank" rel="noopener noreferrer" style={{ fontSize: '24px', color: '#FF0000' }}>
+                          <FaYoutube />
+                        </a>
+                      )}
+                      {social.twitter && (
+                        <a href={social.twitter} target="_blank" rel="noopener noreferrer" style={{ fontSize: '24px', color: '#1DA1F2' }}>
+                          <FaTwitter />
+                        </a>
+                      )}
+                      {social.facebook && (
+                        <a href={social.facebook} target="_blank" rel="noopener noreferrer" style={{ fontSize: '24px', color: '#4267B2' }}>
+                          <FaFacebook />
+                        </a>
+                      )}
+                      {social.instagram && (
+                        <a href={social.instagram} target="_blank" rel="noopener noreferrer" style={{ fontSize: '24px', color: '#C13584' }}>
+                          <FaInstagram />
+                        </a>
+                      )}
+                      {social.tiktok && (
+                        <a href={social.tiktok} target="_blank" rel="noopener noreferrer" style={{ fontSize: '24px', color: '#000000' }}>
+                          <FaTiktok />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ) : null;
+            })()}
 
             {/* Google Maps */}
             <div className="map-container">
